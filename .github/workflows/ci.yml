@@ -27,7 +27,7 @@ jobs:
 
       # The Python version comes from /.python-version, the same file local tools and the
       # Dockerfile follow, so CI cannot drift from them.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
           cache: pip
@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
           cache: pip
