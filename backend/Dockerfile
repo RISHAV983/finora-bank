@@ -3,7 +3,7 @@
 #   docker run --rm -p 5000:5000 -v finora-data:/data \
 #     -e OPENAI_API_KEY=... -e CORS_ORIGINS=http://localhost:5173 finora-api
 # Keep the Python minor version in sync with /.python-version and the CI workflow.
-FROM python:3.12-slim AS base
+FROM python:3.15-slim AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
