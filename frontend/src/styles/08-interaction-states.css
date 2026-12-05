@@ -1,0 +1,69 @@
+/* Hover, focus and outline states. */
+
+/* ==========================================================================
+   UI review fixes (colour, border, radius, shadow, outline, hover/focus).
+   Only layout exception: the chat header's right-hand group (fix 3).
+   ========================================================================== */
+
+/* 1. Card status badge */
+.badge-active {
+  background: #eaf7f0;
+  color: var(--success);
+}
+
+/* 2. "Create an account" / "Sign in" toggle styled as a link */
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-weight: 700;
+}
+.text-button:hover {
+  text-decoration: underline;
+}
+
+/* 3. Chat header: styled conversation picker */
+.chat-head select {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  border-radius: var(--radius-sm);
+}
+.chat-head select option {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* 5. Switch off-state track: 3:1 against the white card and the white knob */
+.switch {
+  background: var(--field-line);
+}
+.switch.on {
+  background: var(--navy);
+}
+
+/* 6. Focus outline: brand blue on light surfaces, yellow on blue surfaces */
+:focus-visible {
+  outline: 3px solid var(--navy);
+}
+.chat-head :focus-visible {
+  outline-color: var(--sun);
+}
+
+/* 10. Search box turns blue only while focused */
+.top-search:focus-within {
+  border-color: var(--navy);
+}
+
+/* 11. Hover states for secondary and ghost buttons */
+.btn-secondary:hover {
+  background: var(--tint);
+}
+.btn-ghost:hover {
+  background: var(--tint);
+}
+
+/* 12. Rounded card spend bars, matching the dashboard bars */
+.limit-bar i {
+  border-radius: 20px;
+}

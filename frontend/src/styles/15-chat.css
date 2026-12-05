@@ -1,0 +1,223 @@
+/* Ask Finora chat panel: header, controls and the phone layout. */
+
+/* ==========================================================================
+   Ask Finora chat: header layout, control sizes and the phone panel.
+   ========================================================================== */
+
+/* Header: title, subtitle and actions on one row; the conversation picker on its own row, so
+   the subtitle stays on one line and titles are not cut off. */
+.chat-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 12px 12px 16px;
+}
+.chat-head-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.chat-head-title {
+  min-width: 0;
+  padding-top: 4px;
+}
+.chat-head-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.chat-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+}
+.chat-icon:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+.chat-icon:disabled {
+  opacity: 0.5;
+}
+
+/* Input row: a 16px field (smaller text makes iPhone Safari zoom the page on tap) and 44px
+   Send / Stop buttons, the recommended touch size and well above WCAG 2.2's 24px minimum. */
+.chat-input {
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.chat-input input {
+  height: 44px;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: var(--text-md);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-sm);
+}
+.chat-input input::placeholder {
+  color: var(--muted);
+}
+.chat-input input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(0, 76, 143, 0.18);
+}
+.chat-input input:disabled {
+  background: #f7f9fc;
+}
+.chat-input button,
+.chat-input .chat-stop {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.chat-input button:disabled {
+  opacity: 0.45;
+}
+
+/* Phones: the chat is a full-screen panel above the header, banner and tab bar, instead of a
+   floating box with the page peeking out around it. Close it with the X in its header. */
+/* Phones first: these are the defaults up to 520px. */
+.app-shell .chat-window,
+.public-shell .chat-window {
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; /* follows the browser's own toolbars where supported */
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 55; /* above the sticky header (30) and tab bar (20), below toasts (60) */
+}
+.chat-head {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+.chat-input {
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.chat-messages {
+  overscroll-behavior: contain; /* scrolling the chat never scrolls the page behind it */
+}
+@media (min-width: 521px) {
+  .app-shell .chat-window {
+    top: revert;
+    right: 16px;
+    bottom: calc(var(--tabbar-space) + 12px);
+    left: revert;
+    width: 370px;
+    height: min(560px, calc(100vh - var(--tabbar-space) - 96px));
+    max-height: revert;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: rgba(20, 30, 50, 0.2) 0px 25px 60px;
+    z-index: 45;
+  }
+  .public-shell .chat-window {
+    top: revert;
+    right: 16px;
+    bottom: 16px;
+    left: revert;
+    width: 370px;
+    height: 540px;
+    max-height: revert;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: rgba(20, 30, 50, 0.2) 0px 25px 60px;
+    z-index: 45;
+  }
+  .chat-head {
+    padding-top: 12px;
+  }
+  .chat-input {
+    padding-bottom: 10px;
+  }
+  .chat-messages {
+    overscroll-behavior-x: revert;
+    overscroll-behavior-y: revert;
+  }
+}
+@media (min-width: 1180px) {
+  .app-shell .chat-window {
+    top: revert;
+    right: var(--launcher-offset);
+    bottom: calc(var(--launcher-offset) + var(--launcher-size) + 12px);
+    left: revert;
+    height: 540px;
+  }
+  .public-shell .chat-window {
+    top: revert;
+    right: var(--launcher-offset);
+    bottom: calc(var(--launcher-offset) + var(--launcher-size) + 12px);
+    left: revert;
+  }
+}
+
+/* Dashboard cards take their content's height instead of stretching to the tallest card in
+   their row, so a shorter card never stretches into empty white space. */
+.dashboard-grid {
+  align-items: start;
+}
+
+/* Landing service lists read as links: brand navy with a chevron, underline on hover. */
+.service-card a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--navy);
+  font-weight: 600;
+}
+.service-card a::after {
+  content: '›';
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+.service-card a:hover::after {
+  transform: translateX(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card a::after {
+    transition: none;
+  }
+}
+
+/* Offline: shown from the moment the panel opens when the assistant cannot answer, in place of
+   the suggested questions. Calm (neutral, not red): it is a state, not something the user did. */
+.chat-offline {
+  display: flex;
+  gap: 12px;
+  margin: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--ink);
+}
+.chat-offline > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.chat-offline strong {
+  display: block;
+  font-size: var(--text-md);
+}
+.chat-offline p {
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.chat-offline .btn {
+  font-size: var(--text-sm);
+}
+.chat-input input:disabled {
+  background: var(--soft);
+  cursor: not-allowed;
+}

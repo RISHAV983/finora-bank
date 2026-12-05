@@ -1,0 +1,155 @@
+/* Colour and box-shape theme (colour, border, radius, shadow only). */
+
+/* ==========================================================================
+   Theme: colour and box-shape refresh.
+   Changes ONLY colour, border, border-radius and box-shadow.
+   No layout, spacing, sizing, typography or markup is affected.
+   ========================================================================== */
+
+/* Cards / panels: softer 14px corners, crisp border, lifted shadow */
+.panel,
+.resource-state {
+  border-color: var(--line);
+  box-shadow: 0 10px 30px rgba(0, 76, 143, 0.08);
+}
+.modal,
+.login-card,
+.error-boundary-card,
+.chat-window {
+  border-radius: var(--radius);
+}
+
+/* Buttons: compact 6px corners, solid brand blue */
+.btn {
+  border-radius: var(--radius-sm);
+}
+.btn-primary {
+  background: var(--navy);
+}
+/* Secondary: a white button with a navy outline. A pale filled button read as disabled
+   (Sign in next to "Explore the demo", Edit next to Confirm). The outline is an inset shadow,
+   so it adds no size and outlined and filled buttons line up exactly. */
+.btn-secondary {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+}
+.chat-input button {
+  border-radius: var(--radius-sm);
+}
+
+/* Inputs and field boxes: 8px corners, defined outline */
+.form-grid input,
+.form-grid select,
+.modal input,
+.login-card input,
+.filters label,
+.input-with-icon,
+.top-search {
+  border-radius: var(--radius-md);
+}
+.form-grid input,
+.form-grid select,
+.modal input,
+.login-card input,
+.filters label,
+.input-with-icon,
+.top-search {
+  border-color: var(--field-line);
+}
+.form-grid input:focus,
+.form-grid select:focus,
+.modal input:focus,
+.login-card input:focus,
+.top-search:focus-within {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+
+/* Small boxes and tiles: 8px corners, brand tints */
+.icon-button,
+.nav-link,
+.transaction-icon,
+.mini-icon,
+.notification-icon,
+.setting-icon,
+.account-icon,
+.security-box,
+.demo-banner,
+.steps li,
+.bill-preview,
+.form-error,
+.card-demo-note {
+  border-radius: var(--radius-md);
+}
+.notification-icon,
+.setting-icon,
+.account-icon,
+.mini-icon {
+  background: var(--tint);
+}
+.security-box {
+  /* Reassurance, not a warning: green tint (yellow is kept for the demo notice and Pending). */
+  background: #eaf7f0;
+  border: 1px solid #c6e8d5;
+}
+.security-box strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--success);
+}
+.demo-banner {
+  background: var(--warn-soft);
+  border-color: var(--warn-line);
+  color: var(--warn-ink);
+}
+.steps li.step-current {
+  background: var(--navy);
+  color: #fff;
+}
+.icon-button i,
+.dot {
+  background: var(--navy);
+}
+.dot.muted {
+  background: #c5cbd4;
+}
+
+/* Navy surfaces now use brand blue: keep secondary text readable (AA) */
+.nav-link {
+  color: #c9d8ea;
+}
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 3px 0 0 var(--sun);
+}
+.balance-hero span,
+.balance-hero small,
+.chat-head small {
+  color: #c3d3e8;
+}
+
+/* Bank card: brand-blue gradient, rounded like a physical card */
+.bank-card {
+  background: linear-gradient(135deg, #003a6e, #0a6cc2);
+}
+.card-management {
+  border-radius: var(--radius);
+}
+
+/* Chat */
+.bubble {
+  border-radius: 12px 12px 12px 4px;
+}
+.user .bubble {
+  border-radius: 12px 12px 4px 12px;
+}
+.chat-fab {
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 76, 143, 0.3);
+}
+.suggestions button {
+  border-color: #b9cde3;
+  color: var(--navy);
+}

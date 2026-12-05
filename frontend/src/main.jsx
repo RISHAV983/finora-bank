@@ -1,0 +1,20 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import ErrorBoundary from './components/ErrorBoundary';
+import { AppProvider } from './context/AppContext';
+// Inter, self-hosted: bundled with the app, so every visitor sees it, not a system fallback.
+import '@fontsource-variable/inter';
+import './styles/index.css';
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AppProvider>
+          <App />
+        </AppProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
+  </StrictMode>,
+);

@@ -1,0 +1,23 @@
+/*
+  Finora styles, loaded in this order. Later files refine earlier ones, so the order
+  matters: add new rules to the file for that area, and keep 17-type-and-controls.css last.
+  Mobile-first: write the phone styles as the defaults and add larger screens with
+  @media (min-width: …) queries. max-width-only queries are not used (mobileFirst.test.js).
+*/
+@import './01-tokens.css';
+@import './02-base.css';
+@import './03-layout.css';
+@import './04-components.css';
+@import './05-responsive.css';
+@import './06-accessibility.css';
+@import './07-theme.css';
+@import './08-interaction-states.css';
+@import './09-forms-feedback.css';
+@import './10-header-legacy.css';
+@import './11-app-shell-dashboard.css';
+@import './12-landing-sections.css';
+@import './13-landing-page.css';
+@import './14-chat-launcher.css';
+@import './15-chat.css';
+@import './16-refinements.css';
+@import './17-type-and-controls.css';

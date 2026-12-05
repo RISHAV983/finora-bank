@@ -1,0 +1,161 @@
+/*
+  Layout system: the page container, a responsive column grid and flexbox helpers.
+
+  WHICH TOOL, AND WHY
+  - CSS Grid for page and section columns (two-dimensional: columns that change count with
+    the screen while rows line up). Every multi-column area of the app uses these classes.
+  - Flexbox for one-dimensional rows and stacks inside a section (a heading with a link, a
+    row of buttons, cards stacked in a column).
+
+  BREAKPOINTS (mobile first: a class applies from its width upwards)
+    (none)  0+        small phones: one column
+    xs-     361px+    phones
+    sm-     521px+    large phones and small tablets
+    md-     801px+    tablets and small laptops
+    lg-     1051px+   laptops and desktops
+    xl-     1180px+   wide desktops (the full navigation bar shows from here)
+  These are the widths the app's components already switch at, so one set of names covers them.
+
+  HOW TO USE IT IN MARKUP
+    <div class="grid sm-cols-2 lg-cols-4">  1 column, 2 from 521px, 4 from 1051px
+    <div class="grid lg-split">             1 column, then two columns from 1051px in the
+                                             proportions the section sets with --split
+    <div class="grid md-cols-2">  …  <div class="span-full">  a child that spans every column
+    <div class="stack">                     children stacked vertically with an even gap
+    <div class="row-between">               one row, first and last items pushed apart
+  Spacing between items is --gap (15px); a section can set its own --gap or gap.
+*/
+
+:root {
+  --gap: 15px;
+  /* Page container: content width and the space at the screen edges. The signed-in shell
+     widens --page-gutter at 1180px+ so content stops short of the floating chat button
+     (see 14-chat-launcher.css). */
+  --content-max: 1532px;
+}
+/* Phones first: these are the defaults up to 800px. */
+:root {
+  --page-gutter: 16px;
+}
+@media (min-width: 801px) {
+  :root {
+    --page-gutter: 34px;
+  }
+}
+
+/* ---- Page container ---------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---- Grid -------------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+/* Grid children may shrink below their content's natural width, so long text wraps instead
+   of stretching a column and pushing the page wider than the screen. */
+.grid > * {
+  min-width: 0;
+}
+.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* Two (or more) columns in proportions the section chooses, e.g. --split: 1.45fr 1fr. */
+.split {
+  grid-template-columns: var(--split, minmax(0, 1fr) minmax(0, 1fr));
+}
+.span-full {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 361px) {
+  .xs-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 521px) {
+  .sm-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sm-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sm-split {
+    grid-template-columns: var(--split, minmax(0, 1fr) minmax(0, 1fr));
+  }
+}
+@media (min-width: 801px) {
+  .md-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .md-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .md-split {
+    grid-template-columns: var(--split, minmax(0, 1fr) minmax(0, 1fr));
+  }
+}
+@media (min-width: 1051px) {
+  .lg-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lg-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lg-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lg-split {
+    grid-template-columns: var(--split, minmax(0, 1fr) minmax(0, 1fr));
+  }
+}
+@media (min-width: 1180px) {
+  .xl-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .xl-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .xl-split {
+    grid-template-columns: var(--split, minmax(0, 1fr) minmax(0, 1fr));
+  }
+}
+
+/* ---- Flexbox ----------------------------------------------------------------------- */
+/* Children in a column with an even gap. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+/* Children in a row that wraps onto more lines when space runs out. */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+}
+/* One row with the first and last items pushed to opposite ends. */
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+.align-start {
+  align-items: flex-start;
+}
+.align-end {
+  align-items: flex-end;
+}

@@ -1,0 +1,57 @@
+/* Design tokens: type scale, colours, radii. Every other file uses these. */
+
+:root {
+  /* Type scale: the only 8 sizes in the app. rem, so text follows the browser's font-size
+     setting; at the default 16px they are 12 / 14 / 16 / 18 / 22 / 28 / 36 / 48px.
+     12px is the floor: nothing in the interface is set smaller. */
+  --text-xs: 0.75rem; /* 12: meta, badges, table headers, captions */
+  --text-sm: 0.875rem; /* 14: secondary text, buttons, table cells */
+  --text-md: 1rem; /* 16: body text, inputs */
+  --text-lg: 1.125rem; /* 18: card titles, lead text */
+  --text-xl: 1.375rem; /* 22: panel headings, small figures */
+  --text-2xl: 1.75rem; /* 28: page titles, key figures */
+  --text-3xl: 2.25rem; /* 36: section titles, mobile hero titles */
+  --text-4xl: 3rem; /* 48: hero titles, headline stats */
+}
+:root {
+  font-family:
+    'Inter Variable',
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #172033;
+  background: #f4f6f9;
+  font-synthesis: none;
+  /* The one brand/action colour: every primary button, link and active state. */
+  --navy: #004c8f;
+  --ink: #172033;
+  --muted: #5b6679;
+  --line: #dfe5ec;
+  --panel: #fff;
+  --soft: #f6f8fb;
+  --success: #16794c;
+  --danger: #b33a45; /* red means debit, error or warning, and nothing else */
+  --radius: 14px;
+  /* Theme palette (colour + shape only) */
+  /* Brand yellow: the landing hero, illustrations and accents, and inside the app the balance
+     card (label, divider, dot pattern) and the empty-state badges, so site and app read as one
+     product. Never behind small white text, and never a warning: that is --warn's job. */
+  --sun: #fcc434;
+  --sun-soft: #fff7dc;
+  /* Warning orange: only for warnings (the demo banner, "Pending", a bill due soon). Kept apart
+     from the brand yellow so each colour has one job. */
+  --warn: #e8590c;
+  --warn-soft: #fff0e3;
+  --warn-line: #f9c99a;
+  --warn-ink: #7a3300;
+  --sky: #6eb4ff;
+  --aqua: #aef3f9;
+  --tint: #e8f1fa;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --field-line: #8a96a8;
+}

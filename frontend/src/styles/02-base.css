@@ -1,0 +1,179 @@
+/* Element defaults and the original app shell (layout, header, page frame). */
+
+* {
+  box-sizing: border-box;
+}
+/* Base sizes for elements browsers would otherwise size themselves (h2 at 24px, <small> at
+   83% of its parent): everything starts on the scale. Component rules override these. */
+h1 {
+  font-size: var(--text-2xl);
+}
+h2 {
+  font-size: var(--text-xl);
+}
+h3 {
+  font-size: var(--text-lg);
+}
+h4,
+h5,
+h6 {
+  font-size: var(--text-md);
+}
+small {
+  font-size: var(--text-xs);
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
+.nav-link {
+  border: 0;
+  background: none;
+  color: #b8c4d5;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+.nav-link small {
+  margin-left: auto;
+  background: #fff;
+  color: var(--navy);
+  border-radius: 20px;
+  padding: 1px 7px;
+  font-size: var(--text-xs);
+}
+.logout {
+  font-size: inherit;
+}
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
+.top-search {
+  align-items: center;
+  gap: 9px;
+  color: #5b6679;
+}
+.top-search input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  color: var(--ink);
+}
+.icon-button {
+  border: 1px solid var(--line);
+  background: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--ink);
+}
+.icon-button i {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--navy);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e7ecfb;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: var(--text-xs);
+}
+.avatar.large {
+  width: 48px;
+  height: 48px;
+}
+.avatar.huge {
+  width: 76px;
+  height: 76px;
+  font-size: var(--text-xl);
+}
+
+.demo-banner {
+  background: #eef4ff;
+  border: 1px solid #d9e4ff;
+  color: #31528e;
+  padding: 10px 14px;
+  border-radius: 12px;
+  display: flex;
+  gap: 8px;
+  font-size: var(--text-xs);
+}
+.demo-banner strong {
+  white-space: nowrap;
+}
+.page-header {
+  /* Spacing for its .row-between layout (03-layout.css loads after this file). */
+  --gap: 20px;
+  margin-bottom: 22px;
+}
+.eyebrow {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--navy);
+  font-weight: 800;
+}
+.page-header h1 {
+  margin: 4px 0 6px;
+  letter-spacing: -0.04em;
+}
+.page-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 7px 25px rgba(22, 35, 58, 0.035);
+}
+
+/* index.html's message for browsers with JavaScript turned off. */
+.noscript-message {
+  padding-block: 48px;
+}
+.noscript-message h1 {
+  margin: 0;
+}

@@ -1,0 +1,126 @@
+/* Final type and control sizes. Loaded last so it wins over every earlier rule. */
+
+/* ==========================================================================
+   Type and control sizes (final word; placed last so it wins over earlier rules)
+   - 16px  body copy and every text input, so phones never zoom in on focus
+   - 14px  buttons, links, form labels, table cells, names and values in rows,
+           supporting descriptions, errors and notices
+   - 12px  only badges and captions: eyebrows, column headers, timestamps,
+           helper hints, the category/date line under a name, legal footers
+   Main buttons are at least 40px tall, 44px on phones.
+   ========================================================================== */
+
+/* Buttons and links that act like buttons */
+.btn,
+.text-link,
+.section-head > a,
+.suggestions button {
+  font-size: var(--text-sm);
+}
+.btn {
+  padding: 10px 16px;
+  line-height: 1.2;
+}
+.btn.pay-link {
+  padding: 8px 14px;
+}
+/* Large call-to-action buttons keep their own 16px size and height. */
+.btn.hero-cta,
+.fraud-actions .btn {
+  font-size: var(--text-md);
+  min-height: 48px;
+  padding: 13px 20px;
+}
+
+/* Form labels */
+.form-grid label,
+.modal label,
+.login-card label,
+.field > label,
+.filter-caption,
+.steps li,
+.steps li.step-current,
+.steps li.step-done {
+  font-size: var(--text-sm);
+}
+.field > label .optional {
+  font-weight: 500;
+}
+
+/* Inputs: 16px everywhere */
+.form-grid input,
+.form-grid select,
+.modal input,
+.modal select,
+.login-card input,
+.chat-input input,
+.chat-input textarea,
+.site-header .top-search input,
+.filters input,
+.filters select,
+.ask-bar input {
+  font-size: var(--text-md);
+}
+/* The "$" prefix matches the input text beside it. */
+.form-grid .input-prefix > span {
+  font-size: var(--text-md);
+}
+
+/* Table cells and row content */
+table,
+td,
+.details dt,
+.details dd,
+.upcoming strong,
+.upcoming b,
+.bar-row > div:first-child,
+.notification-preview strong,
+.security-box strong,
+.bill-preview strong,
+.account-available,
+.amount {
+  font-size: var(--text-sm);
+}
+
+/* Supporting descriptions, errors and notices */
+.section-head p,
+.security-box span,
+.notification-preview p,
+.review-box p,
+.notification-row p,
+.setting p,
+.profile-summary p,
+.form-error,
+.field-error,
+.state,
+.bubble,
+.demo-banner,
+.frozen-note,
+.profile-note,
+.card-demo-note,
+.login-points span,
+.login-card .muted,
+.account-panel-head span {
+  font-size: var(--text-sm);
+}
+
+/* Body copy */
+.success-card p {
+  font-size: var(--text-md);
+}
+
+/* Phones first: these are the defaults up to 640px. */
+.btn {
+  min-height: 44px;
+}
+.btn.pay-link {
+  min-height: 40px;
+}
+@media (min-width: 641px) {
+  .btn {
+    min-height: 40px;
+  }
+  .btn.pay-link {
+    min-height: 36px;
+  }
+}
